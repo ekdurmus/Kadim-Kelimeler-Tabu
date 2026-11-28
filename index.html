@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="tr" crxemulator-bridged="" crxemulator=""><head>
+<html lang="tr" crxemulator-bridged="" crxemulator="" class=""><head>
     
 
     <meta charset="UTF-8">
@@ -880,6 +880,20 @@
           color 140ms var(--ease-out), box-shadow 140ms var(--ease-out);
       }
 
+      @media (min-width: 681px) {
+        .segmented.segmented-teams {
+          display: grid;
+          grid-template-columns: repeat(5, minmax(0, 1fr));
+          gap: 4px;
+        }
+
+        .segmented.segmented-teams .seg-btn {
+          padding: 8px 4px;
+          font-size: 0.84rem;
+          text-align: center;
+        }
+      }
+
       .seg-btn:active {
         transform: scale(0.97);
       }
@@ -1039,7 +1053,7 @@
       /* Live Score Strip */
       .score-strip {
         display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+        grid-template-columns: repeat(auto-fit, minmax(125px, 1fr));
         gap: 10px;
       }
 
@@ -2073,7 +2087,7 @@
             <div class="eyebrow-meta">
               <span id="deck-count-label">273 Kadim Kelime</span>
               <span class="sep" aria-hidden="true">·</span>
-              <span>2–4 Takım</span>
+              <span>2–6 Takım</span>
               <span class="sep" aria-hidden="true">·</span>
               <span>Türkçe Söz Varlığı</span>
             </div>
@@ -2195,7 +2209,7 @@
               <div class="rule-num">01.</div>
               <h3 class="rule-title">Takımlara Ayrılın</h3>
               <p class="rule-desc">
-                Oyuncular 2, 3 veya 4 takıma ayrılır. Her turda bir takım sırayla sahneye çıkar.
+                Oyuncular 2 ila 6 takıma ayrılır. Her turda bir takım sırayla sahneye çıkar.
               </p>
             </div>
             <div class="rule-item">
@@ -2256,8 +2270,8 @@
             <div class="setup-grid">
               <div class="setting-group">
                 <span class="setting-label" id="lbl-team-count">Takım Sayısı</span>
-                <div class="segmented" role="group" aria-labelledby="lbl-team-count">
-                  <button type="button" class="seg-btn" data-setting="teamCount" data-value="2" aria-pressed="true">
+                <div class="segmented segmented-teams" role="group" aria-labelledby="lbl-team-count">
+                  <button type="button" class="seg-btn" data-setting="teamCount" data-value="2" aria-pressed="false">
                     2 Takım
                   </button>
                   <button type="button" class="seg-btn" data-setting="teamCount" data-value="3" aria-pressed="false">
@@ -2266,16 +2280,22 @@
                   <button type="button" class="seg-btn" data-setting="teamCount" data-value="4" aria-pressed="false">
                     4 Takım
                   </button>
+                  <button type="button" class="seg-btn" data-setting="teamCount" data-value="5" aria-pressed="true">
+                    5 Takım
+                  </button>
+                  <button type="button" class="seg-btn" data-setting="teamCount" data-value="6" aria-pressed="false">
+                    6 Takım
+                  </button>
                 </div>
               </div>
 
               <div class="setting-group">
                 <span class="setting-label" id="lbl-round-duration">Tur Süresi</span>
                 <div class="segmented" role="group" aria-labelledby="lbl-round-duration">
-                  <button type="button" class="seg-btn" data-setting="duration" data-value="45" aria-pressed="true">
+                  <button type="button" class="seg-btn" data-setting="duration" data-value="45" aria-pressed="false">
                     45 sn
                   </button>
-                  <button type="button" class="seg-btn" data-setting="duration" data-value="60" aria-pressed="false">
+                  <button type="button" class="seg-btn" data-setting="duration" data-value="60" aria-pressed="true">
                     60 sn
                   </button>
                   <button type="button" class="seg-btn" data-setting="duration" data-value="90" aria-pressed="false">
@@ -2358,7 +2378,7 @@
         <div class="game-layout">
           <div class="hud-topbar">
             <div class="hud-turn-info">
-              <span class="hud-kicker" id="hud-round-label">Tur 1 · Hedef: 20 Puan</span>
+              <span class="hud-kicker" id="hud-round-label">Tur 1 · Hedef 20 Puan</span>
               <span class="hud-active-team" id="hud-active-team">Takım 1</span>
             </div>
 
@@ -2528,12 +2548,14 @@
               </svg>
             </div>
             <div>
-              <div id="gameover-kicker" class="winner-kicker">Şampiyon Takım</div>
+              <div id="gameover-kicker" class="winner-kicker">Oyun Tamamlandı</div>
               <h2 id="gameover-heading" class="winner-name">Kazanan: Takım 1</h2>
             </div>
           </div>
 
-          <p id="gameover-reason" class="lead-copy" style="margin-bottom: 20px;">Oyun oyuncuların isteğiyle sonlandırıldı.</p>
+          <p id="gameover-reason" class="lead-copy" style="margin-bottom: 20px;">
+            Tüm takımların maç boyunca topladığı puan ve kart istatistikleri.
+          </p>
 
           <div class="standings-table-wrap" style="margin-bottom: 26px;">
             <table class="standings-table" aria-label="Final Puan Tablosu">
@@ -2557,7 +2579,9 @@
                 <h3 id="gameover-chart-title" class="stats-chart-title">
                   Takım İstatistik Karşılaştırması
                 </h3>
-                <p id="gameover-chart-detail" class="stats-chart-detail">Doğru, tabu ve pas sayılarının takımlara göre dağılımı</p>
+                <p id="gameover-chart-detail" class="stats-chart-detail">
+                  Doğru, tabu ve pas sayılarının takımlara göre dağılımı
+                </p>
               </div>
               <div class="chart-legend" aria-label="Grafik Göstergesi">
                 <span class="legend-item">
@@ -2638,10 +2662,10 @@
               <span class="setting-label" id="lbl-setting-theme">Görünüm Teması</span>
               <span class="setting-help">Varsayılan olarak cihaz temanızı izler.</span>
               <div class="segmented" role="group" aria-labelledby="lbl-setting-theme">
-                <button type="button" id="btn-setting-theme-system" class="seg-btn" aria-pressed="false">
+                <button type="button" id="btn-setting-theme-system" class="seg-btn" aria-pressed="true">
                   Sistem
                 </button>
-                <button type="button" id="btn-setting-theme-light" class="seg-btn" aria-pressed="true">
+                <button type="button" id="btn-setting-theme-light" class="seg-btn" aria-pressed="false">
                   Aydınlık
                 </button>
                 <button type="button" id="btn-setting-theme-dark" class="seg-btn" aria-pressed="false">
@@ -3058,7 +3082,7 @@
           tabuPenalty: -1,
           endMode: 'points',
           endValue: 20,
-          teamNames: ['Takım 1', 'Takım 2', 'Takım 3', 'Takım 4'],
+          teamNames: ['Takım 1', 'Takım 2', 'Takım 3', 'Takım 4', 'Takım 5', 'Takım 6'],
         };
 
         var game = {
@@ -3418,12 +3442,14 @@
 
           var strip = document.getElementById('score-strip');
           strip.innerHTML = '';
+          var activeTile = null;
           game.teams.forEach(function (team, idx) {
             var tile = document.createElement('div');
             var cls = 'score-tile';
             if (idx === game.currentTeamIdx) {
               cls += ' is-current';
               if (popCurrentTeam) cls += ' is-pop';
+              activeTile = tile;
             }
             tile.className = cls;
 
@@ -3450,6 +3476,13 @@
             tile.appendChild(pts);
             strip.appendChild(tile);
           });
+
+          if (activeTile && strip.scrollWidth > strip.clientWidth) {
+            strip.scrollLeft = Math.max(
+              0,
+              activeTile.offsetLeft - (strip.clientWidth - activeTile.offsetWidth) / 2
+            );
+          }
         }
 
         function stopTimer() {
@@ -3691,8 +3724,11 @@
                     var found = teams.find(function (t, idx) {
                       return String(t.id !== undefined ? t.id : idx) === idStr;
                     });
+                    var maxLabelChars = teams.length >= 5 ? 10 : 14;
                     var label = found ? found.name : idStr;
-                    return label.length > 14 ? label.slice(0, 13) + '…' : label;
+                    return label.length > maxLabelChars
+                      ? label.slice(0, maxLabelChars - 1) + '…'
+                      : label;
                   })
               );
 
@@ -3806,12 +3842,15 @@
               rect.setAttribute('class', 'chart-bar bar-' + k);
               svgEl.appendChild(rect);
             });
+            var maxLabelChars = teams.length >= 5 ? 10 : 14;
+            var fallbackLabel =
+              t.name.length > maxLabelChars ? t.name.slice(0, maxLabelChars - 1) + '…' : t.name;
             var lbl = document.createElementNS(ns, 'text');
             lbl.setAttribute('x', String(margin.left + ti * slotW + slotW / 2));
             lbl.setAttribute('y', String(height - 14));
             lbl.setAttribute('text-anchor', 'middle');
             lbl.setAttribute('class', 'bar-value');
-            lbl.textContent = t.name;
+            lbl.textContent = fallbackLabel;
             svgEl.appendChild(lbl);
           });
           container.appendChild(svgEl);
